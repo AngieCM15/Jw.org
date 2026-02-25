@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predicación que Anima</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#e3f2fd,#ffffff);
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://cms-imgp.jw-cdn.org/img/p/402013363/univ/art/402013363_univ_lsr_lg.jpg') center/cover no-repeat;
+    height:220px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+header h1{
+    font-size:1.6rem;
+    animation:fadeDown 1.5s ease;
+}
+
+/* SECCIÓN */
+section{
+    padding:30px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* TARJETAS HORIZONTALES */
+.card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 0.8s ease;
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card img{
+    width:150px;   /* IMÁGENES MÁS PEQUEÑAS */
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card-content{
+    flex:1;
+}
+
+h2{
+    color:#1565c0;
+    margin-bottom:8px;
+    font-size:1.1rem;
+}
+
+/* BOTÓN */
+button{
+    display:block;
+    margin:30px auto;
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(21,101,192,0.4);
+}
+
+button:hover{
+    background:#0d47a1;
+    transform:scale(1.05);
+}
+
+.mensaje{
+    text-align:center;
+    font-weight:bold;
+    margin-top:15px;
+    color:#1565c0;
+    min-height:40px;
+}
+
+/* FOOTER */
+footer{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:14px;
+}
+
+/* RESPONSIVE CELULAR */
+@media(max-width:700px){
+    .card{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .card img{
+        width:100px;
+        height:90px;
+    }
+}
+
+/* ANIMACIONES */
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>La Predicación por Cartas y Teléfono que Anima</h1>
+</header>
+
+<section>
+
+<div class="card">
+    <img src="https://cms-imgp.jw-cdn.org/img/p/702020211/univ/wpub/702020211_univ_lsr_lg.jpg">
+    <div class="card-content">
+        <h2>📩 Predicación por cartas</h2>
+        <p>
+            Una carta escrita con cariño puede llegar al corazón del amo de casa.
+            Puede leerse en un momento tranquilo y brindar consuelo cuando más se necesita.
+            Muchas veces, una carta queda guardada como un recuerdo de esperanza.
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://cms-imgp.jw-cdn.org/img/p/202020413/univ/art/202020413_univ_lsr_lg.jpg">
+    <div class="card-content">
+        <h2>📞 Predicación por teléfono</h2>
+        <p>
+            Una llamada amable puede alegrar el día de alguien.
+            Algunas personas necesitan simplemente escuchar palabras positivas.
+            Una breve conversación puede sembrar ánimo y paz en su corazón.
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1491841550275-ad7854e35ca6">
+    <div class="card-content">
+        <h2>💛 Palabras que dan esperanza</h2>
+        <p>
+            Aunque no siempre veamos resultados inmediatos,
+            cada palabra sembrada puede producir esperanza en su debido tiempo.
+            Jehová valora el esfuerzo y el amor con que compartimos el mensaje.
+        </p>
+    </div>
+</div>
+
+<button onclick="mostrarTexto()">✨ Mostrar texto animador</button>
+<p id="textoAnimador" class="mensaje"></p>
+
+</section>
+
+<footer>
+JESUCRISTO les dio este mandato a sus seguidores: “Vayan, por lo tanto, y hagan discípulos de gente de todas las naciones”✨
+</footer>
+
+<script>
+
+/* Animación al hacer scroll */
+const cards = document.querySelectorAll('.card');
+
+function mostrarCards(){
+    const trigger = window.innerHeight * 0.85;
+    cards.forEach(card=>{
+        const top = card.getBoundingClientRect().top;
+        if(top < trigger){
+            card.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', mostrarCards);
+mostrarCards();
+
+/* Lógica del botón */
+let contador = 0;
+
+function mostrarTexto(){
+    const mensaje = document.getElementById("textoAnimador");
+
+    if(contador === 0){
+        mensaje.textContent = "Salmo 55:22 — 'Echa tu carga sobre Jehová, y él te sostendrá.'";
+    } 
+    else if(contador === 1){
+        mensaje.textContent = "Sigue por favor presionando por más textos animadores 😊";
+    } 
+    else {
+        const textos = [
+            "Isaías 41:10 — 'No tengas miedo, porque yo estoy contigo.'",
+            "Una carta puede llegar justo cuando alguien más lo necesita.",
+            "Una llamada amable puede traer paz a un corazón preocupado.",
+            "Cada palabra sembrada puede producir esperanza."
+        ];
+        mensaje.textContent = textos[Math.floor(Math.random()*textos.length)];
+    }
+
+    contador++;
+}
+
+</script>
+
+</body>
+</html>
